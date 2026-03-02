@@ -1,64 +1,94 @@
-public class OOPSBannerAppUC4 {
+import java.util.HashMap;
+import java.util.Map;
 
-    public static void main(String[] args) {
+/**
+ * OOPS Banner App - UC8
+ * Using HashMap Collection to store and retrieve
+ * character banner patterns efficiently.
+ */
+public class BannerApp {
 
-        // Step 1: Create String array to hold 7 lines
-        String[] banner = new String[7];
+    /**
+     * Builds and returns a HashMap of character patterns.
+     *
+     * @return Map of Character and its 7-line banner pattern
+     */
+    public static Map<Character, String[]> buildCharacterPatterns() {
 
-        // Step 2: Populate array using String.join()
+        Map<Character, String[]> patternMap = new HashMap<>();
 
-        banner[0] = String.join("",
-                "  *****  ",   // O
-                "  *****  ",   // O
-                "  ****** ",   // P
-                " ********"    // S
-        );
+        // Pattern for O
+        patternMap.put('O', new String[]{
+                " ***** ",
+                "*     *",
+                "*     *",
+                "*     *",
+                "*     *",
+                "*     *",
+                " ***** "
+        });
 
-        banner[1] = String.join("",
-                " *     * ",
-                " *     * ",
-                " *     * ",
-                " *       "
-        );
+        // Pattern for P
+        patternMap.put('P', new String[]{
+                " ***** ",
+                "*     *",
+                "*     *",
+                " ***** ",
+                "*      ",
+                "*      ",
+                "*      "
+        });
 
-        banner[2] = String.join("",
-                "*       *",
-                "*       *",
-                " *     *  ",
-                " *       "
-        );
+        // Pattern for S
+        patternMap.put('S', new String[]{
+                " ***** ",
+                "*      ",
+                "*      ",
+                " ***** ",
+                "      *",
+                "      *",
+                " ***** "
+        });
 
-        banner[3] = String.join("",
-                "*       *",
-                "*       *",
-                " ******   ",
-                "  ******  "
-        );
+        return patternMap;
+    }
 
-        banner[4] = String.join("",
-                "*       *",
-                "*       *",
-                " *        ",
-                "        * "
-        );
+    /**
+     * Renders the banner word using stored patterns.
+     *
+     * @param message Word to display
+     * @param patternMap Map containing character patterns
+     */
+    public static void renderBanner(String message, Map<Character, String[]> patternMap) {
 
-        banner[5] = String.join("",
-                " *     * ",
-                " *     * ",
-                " *        ",
-                " *      * "
-        );
+        // Loop through 7 rows
+        for (int row = 0; row < 7; row++) {
 
-        banner[6] = String.join("",
-                "  *****  ",
-                "  *****  ",
-                " *        ",
-                "  ******  "
-        );
+            StringBuilder line = new StringBuilder();
 
-        // Step 3: Print using enhanced for-loop
-        for (String line : banner) {
+            // Loop through each character
+            for (char ch : message.toCharArray()) {
+
+                String[] pattern = patternMap.get(ch);
+
+                if (pattern != null) {
+                    line.append(pattern[row]).append("  ");
+                }
+            }
+
             System.out.println(line);
         }
+    }
+
+    /**
+     * Main Method
+     */
+    public static void main(String[] args) {
+
+        // Step 1: Build pattern map
+        Map<Character, String[]> patternMap = buildCharacterPatterns();
+
+        // Step 2: Render OOPS banner
+        renderBanner("OOPS", patternMap);
     }
 }
